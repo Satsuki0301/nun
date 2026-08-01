@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 354197861}
   - component: {fileID: 354197860}
+  - component: {fileID: 354197862}
   m_Layer: 0
   m_Name: Tile
   m_TagString: Untagged
@@ -210,6 +211,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &354197862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354197859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b2cf76d2b1a49846bf862469b3610a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoardManager
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -394,6 +407,7 @@ MonoBehaviour:
   nunObjects:
   - {fileID: 6970027414735166606, guid: 9a6c6095b50f40947a02653fbf5397b4, type: 3}
   - {fileID: 6546484486039843756, guid: 106402ff057954a48bfa9f20a0154706, type: 3}
+  boardManager: {fileID: 354197862}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

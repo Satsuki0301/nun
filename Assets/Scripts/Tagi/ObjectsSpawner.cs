@@ -20,6 +20,8 @@ public class ObjectsSpawner : MonoBehaviour
     //生成する座標の最大値
     private const int placeMax = 6;
 
+    [SerializeField] private BoardManager boardManager;
+
     /// <summary>
     /// シーン読み込み時に実行
     /// </summary>
