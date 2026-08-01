@@ -391,7 +391,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb31716d58efe7c4c8efcb7855a57aa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnObjects
-  objects:
+  nunObjects:
   - {fileID: 6970027414735166606, guid: 9a6c6095b50f40947a02653fbf5397b4, type: 3}
   - {fileID: 6546484486039843756, guid: 106402ff057954a48bfa9f20a0154706, type: 3}
 --- !u!1660057539 &9223372036854775807
