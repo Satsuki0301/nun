@@ -6,7 +6,7 @@ using UnityEngine;
 public class ObjectsSpawner : MonoBehaviour
 {
     //オブジェクトを呼び出す間隔
-    private const float spawnInterval = 5f;
+    private const float spawnInterval = 1f;
 
     //経過した時間
     private float timer = 0f;
@@ -19,7 +19,8 @@ public class ObjectsSpawner : MonoBehaviour
 
     //生成する座標の最大値
     private const int placeMax = 6;
-
+    
+    //盤面保持用のスクリプト
     [SerializeField] private BoardManager boardManager;
 
     /// <summary>
@@ -55,14 +56,27 @@ public class ObjectsSpawner : MonoBehaviour
     /// </summary>
     private void GenerateNunObject()
     {
+        //ランダム生成した座標を格納
+        Vector2 randomPlace = RandomPlaceSet();
+
+        //10回ループしても配置できる場所が見つからなかったら
+        if (randomPlace.x == -1 && randomPlace.y == -1)
+        {
+            //何も返さずに終わる
+            return;
+        }
+
         //オブジェクトを交互に生成するために1と0を交互に切り替える
         changeObjectNum = 1 - changeObjectNum;
+
+        //盤面に座標と、何が配置されているかをセットする
+        boardManager.SetBoard(randomPlace, changeObjectNum);
 
         //GameObjectの生成(0はn、1はuを生成)
         GameObject nunObject = Instantiate(nunObjects[changeObjectNum]);
 
         //生成したゲームオブジェクトの座標を変更
-        nunObject.transform.position = RandomPlaceSet();
+        nunObject.transform.position = randomPlace;
     }
 
     /// <summary>
@@ -71,14 +85,40 @@ public class ObjectsSpawner : MonoBehaviour
     /// <returns>ランダムに指定された座標</returns>
     private Vector2 RandomPlaceSet()
     {
-        //X座標とY座標をランダムで取得
-        int randomX = Random.Range(0, placeMax);
-        int randomY = Random.Range(0, placeMax);
+        //最新の盤面を受け取って配置可能な場所を検索
+        int[,] nowBoard = boardManager.GetBoard();
 
-        //ランダム座標に格納
-        Vector2 randomPlace = new(randomX, randomY);
+        //ランダムなマスの座標の宣言(初期値は(-1, -1))
+        Vector2 randomPlace = new Vector2(-1, -1);
+
+        //最大ループ回数の指定
+        int maxLoopCount = 10;
+        int loopCount = 0;
+
+        //do-while文で、10回連続で失敗するまで回す
+        do
+        {
+            //X座標とY座標をランダムで取得
+            int randomX = Random.Range(0, placeMax);
+            int randomY = Random.Range(0, placeMax);
+
+            //配置可能な場所が選択された場合
+            if (nowBoard[randomX, randomY] == -1)
+            {
+                //ランダム座標に格納
+                randomPlace = new(randomX, randomY);
+
+                //ループを強制退出
+                break;
+            }
+
+            //ループ回数をインクリメント
+            loopCount++;
+
+        } while (maxLoopCount > loopCount);
 
         //ランダム座標を返す
+        //10回ループしても見つからなかったら(-1, -1)を返す
         return randomPlace;
     }
 }
