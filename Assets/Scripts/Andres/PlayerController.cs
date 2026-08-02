@@ -49,17 +49,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // WASD入力で移動方向を決定するメソッド
+    // WASDと矢印キーで移動方向を決定するメソッド
     private Vector3 GetMovementInput()
     {
-        Vector3 movement = Vector3.zero;
+        var k = Keyboard.current;
 
-        if (Keyboard.current.wKey.wasPressedThisFrame) movement += Vector3.up;
-        if (Keyboard.current.sKey.wasPressedThisFrame) movement += Vector3.down;
-        if (Keyboard.current.aKey.wasPressedThisFrame) movement += Vector3.left;
-        if (Keyboard.current.dKey.wasPressedThisFrame) movement += Vector3.right;
+        bool up = k.wKey.wasPressedThisFrame || k.upArrowKey.wasPressedThisFrame;
+        bool down = k.sKey.wasPressedThisFrame || k.downArrowKey.wasPressedThisFrame;
+        bool left = k.aKey.wasPressedThisFrame || k.leftArrowKey.wasPressedThisFrame;
+        bool right = k.dKey.wasPressedThisFrame || k.rightArrowKey.wasPressedThisFrame;
 
-        return movement;
+        int x = (right ? 1 : 0) - (left ? 1 : 0);
+        int y = (up ? 1 : 0) - (down ? 1 : 0);
+
+        return new Vector3(x, y, 0);
     }
 
     // UキーまたはNキーに応じてタグを指定して移動処理を呼び出すメソッド
