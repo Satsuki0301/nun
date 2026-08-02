@@ -133,7 +133,7 @@ public class ObjectsSpawner : MonoBehaviour
         Vector2 randomPlace = new Vector2(-1, -1);
 
         // 最大ループ回数の指定
-        int maxLoopCount = 10;
+        int maxLoopCount = 20;
         int loopCount = 0;
 
         // do-while文で、10回連続で失敗するまで回す
