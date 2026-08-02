@@ -265,7 +265,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 354197859}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b2cf76d2b1a49846bf862469b3610a5, type: 3}
+  m_Script: {fileID: 11500000, guid: fe357f33a1e58e3459d8640feefcadeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardManager
 --- !u!1 &400246456
@@ -829,6 +829,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb31716d58efe7c4c8efcb7855a57aa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnObjects
+  spawnInterval: 3
   nunObjects:
   - {fileID: 6970027414735166606, guid: 9a6c6095b50f40947a02653fbf5397b4, type: 3}
   - {fileID: 6546484486039843756, guid: 106402ff057954a48bfa9f20a0154706, type: 3}
