@@ -80,7 +80,7 @@ public class PlayerController : MonoBehaviour
     // 生成されたクローンオブジェクトを検索して移動方向順にソートして移動を指示するメソッド
     private void MoveClonesByTag(string tagName, Vector3 movement)
     {
-        // FindGameObjectsWithTagを使わずに静的リストから指定タグのオブジェクトを抽出
+        // 静的リストから指定タグのオブジェクトを抽出
         IEnumerable<ObjectMovement> targetClones = ObjectMovement.AllClones.Where(clone => clone.CompareTag(tagName));
 
         // 移動方向に合わせて先頭のオブジェクトから順にソートする
