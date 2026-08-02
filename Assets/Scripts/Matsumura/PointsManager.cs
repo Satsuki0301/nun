@@ -3,14 +3,9 @@ using TMPro;
 
 public class PointsManager : MonoBehaviour
 {
-    [SerializeField] GameObject Tile;
-    private GameObject pointText;
+    [SerializeField] private GameObject Tile;
+    [SerializeField] private GameObject pointText;
    
-    void Start()
-    {
-        pointText = GameObject.Find("PointText");
-    }
-
     // Update is called once per frame
     void Update()
     {
