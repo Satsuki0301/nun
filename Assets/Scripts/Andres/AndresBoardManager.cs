@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class BoardManager : MonoBehaviour
+public class AndresBoardManager : MonoBehaviour
 {
     //6~6‚Ì”Õ–Ê‚ğ’è‹`
     private int[,] board = new int[6, 6];
