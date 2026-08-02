@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 279324014}
   - component: {fileID: 279324015}
   m_Layer: 0
-  m_Name: PlayerController
+  m_Name: BlockController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -160,9 +160,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 279324013}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e889efd5ef6e374bbeed0840552a207, type: 3}
+  m_Script: {fileID: 11500000, guid: 1130e816bfc326941b58ca7339d1f42b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::BlockController
   stepDistance: 1
 --- !u!1 &354197859
 GameObject:
@@ -674,6 +674,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb31716d58efe7c4c8efcb7855a57aa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnObjects
+  spawnInterval: 1
   nunObjects:
   - {fileID: 6970027414735166606, guid: 9a6c6095b50f40947a02653fbf5397b4, type: 3}
   - {fileID: 6546484486039843756, guid: 106402ff057954a48bfa9f20a0154706, type: 3}

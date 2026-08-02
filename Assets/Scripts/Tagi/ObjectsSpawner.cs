@@ -6,7 +6,7 @@ using UnityEngine;
 public class ObjectsSpawner : MonoBehaviour
 {
     //オブジェクトを呼び出す間隔
-    private const float spawnInterval = 1f;
+    [SerializeField] private float spawnInterval;
 
     //経過した時間
     private float timer = 0f;

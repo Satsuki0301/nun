@@ -30,53 +30,61 @@ public class BoardManager : MonoBehaviour
         //Jキーが押されたときにニコちゃんマーク判定を行う
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
-            //左からX座標が0～3の部分を見ていって、その場所が0(n)なら右を確認
-            //0の右が1(u)ならさらに右を確認して、そこが0(n)なら三か所をDestoryしてポイントプラス
-            int maxWidth = 4;
+            deleteSmile();
+        }
+    }
 
-            //0～5までのY座標を確認する
-            for (int y = 0; y < board.GetLength(1); y++)
+    /// <summary>
+    /// nunがそろっているときに呼び出されるとそれを削除して、ポイント加算
+    /// </summary>
+    public void deleteSmile()
+    {
+        //左からX座標が0～3の部分を見ていって、その場所が0(n)なら右を確認
+        //0の右が1(u)ならさらに右を確認して、そこが0(n)なら三か所をDestoryしてポイントプラス
+        int maxWidth = 4;
+
+        //0～5までのY座標を確認する
+        for (int y = 0; y < board.GetLength(1); y++)
+        {
+            //0～3までのX座標を確認する
+            for (int x = 0; x < maxWidth; x++)
             {
-                //0～3までのX座標を確認する
-                for (int x = 0; x < maxWidth; x++)
+                //一つ目の座標を確認して0(n)じゃないならループを進める
+                if (!(board[x, y] == 0))
                 {
-                    //一つ目の座標を確認して0(n)じゃないならループを進める
-                    if (!(board[x, y] == 0))
-                    {
-                        continue;
-                    }
-
-                    //その右隣の座標を確認して1(u)じゃないならループを進める
-                    if (!(board[x + 1, y] == 1))
-                    {
-                        continue;
-                    }
-
-                    //その右隣の座標を確認して0(n)じゃないならループを進める
-                    if (!(board[x + 2, y] == 0))
-                    {
-                        continue;
-                    }
-
-                    //ここまで到達したらニコちゃんマークができているので、その三か所のオブジェクトを削除
-                    Vector2 leftEyePosition = new(x, y);
-                    Vector2 mouthPosition = new(x + 1, y);
-                    Vector2 rightEyePosition = new(x + 2, y);
-
-                    DeleteObject(leftEyePosition);
-                    DeleteObject(mouthPosition);
-                    DeleteObject(rightEyePosition);
-
-                    //また、boardの要素も-1に変更する(初期化)
-                    board[x, y] = -1;
-                    board[x + 1, y] = -1;
-                    board[x + 2, y] = -1;
-
-                    //ポイントの加算
-                    points++;
-
-                    Debug.Log("ポイント:" + points);
+                    continue;
                 }
+
+                //その右隣の座標を確認して1(u)じゃないならループを進める
+                if (!(board[x + 1, y] == 1))
+                {
+                    continue;
+                }
+
+                //その右隣の座標を確認して0(n)じゃないならループを進める
+                if (!(board[x + 2, y] == 0))
+                {
+                    continue;
+                }
+
+                //ここまで到達したらニコちゃんマークができているので、その三か所のオブジェクトを削除
+                Vector2 leftEyePosition = new(x, y);
+                Vector2 mouthPosition = new(x + 1, y);
+                Vector2 rightEyePosition = new(x + 2, y);
+
+                DeleteObject(leftEyePosition);
+                DeleteObject(mouthPosition);
+                DeleteObject(rightEyePosition);
+
+                //また、boardの要素も-1に変更する(初期化)
+                board[x, y] = -1;
+                board[x + 1, y] = -1;
+                board[x + 2, y] = -1;
+
+                //ポイントの加算
+                points++;
+
+                Debug.Log("ポイント:" + points);
             }
         }
     }
