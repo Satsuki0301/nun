@@ -5,10 +5,20 @@ public class PointsManager : MonoBehaviour
 {
     [SerializeField] private GameObject Tile;
     [SerializeField] private GameObject pointText;
-   
+    [SerializeField] private GameObject canvas;
+    private string score;
+
+    private void Start()
+    {
+        //DontDestroyOnLoad(canvas);
+    }
+
     // Update is called once per frame
     void Update()
     {
-        pointText.GetComponent<TextMeshProUGUI>().text = Tile.GetComponent<BoardManager>().pointsProp.ToString();
+        score = Tile.GetComponent<BoardManager>().pointsProp.ToString();
+        pointText.GetComponent<TextMeshProUGUI>().text = score;
+        PlayerPrefs.SetString("score", score);
+        PlayerPrefs.Save();
     }
 }
