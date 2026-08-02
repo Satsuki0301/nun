@@ -1,15 +1,16 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class BoardManager : MonoBehaviour
 {
-    //6~6‚Ì”Õ–Ê‚ğ’è‹`
+    //6Ã—6ã®ç›¤é¢ã‚’å®šç¾©
     private int[,] board = new int[6, 6];
 
-    //ƒQ[ƒ€’†‚ÉŠl“¾‚µ‚½ƒ|ƒCƒ“ƒg
+    //ã‚²ãƒ¼ãƒ ä¸­ã«ç²å¾—ã—ãŸãƒã‚¤ãƒ³ãƒˆ
     private int points = 0;
 
-    //ƒvƒƒpƒeƒB‚ğ’Ç‰Á‚µ‚Ü‚µ‚½i8/2@¼‘ºj
+    //ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã‚’è¿½åŠ ã—ã¾ã—ãŸï¼ˆ8/2ã€€æ¾æ‘ï¼‰
+    //ãƒã‚¤ãƒ³ãƒˆã‚’å—ã‘æ¸¡ã™
     public int pointsProp
     {
         get
@@ -19,55 +20,53 @@ public class BoardManager : MonoBehaviour
     }
 
     /// <summary>
-    /// board‚Ì‰Šú‰»
+    /// é–‹å§‹æ™‚ã®ç™ºç«
     /// </summary>
     private void Start()
     {
-        //“ñdfor•¶‚Åboard‚Ì‰Šú‰»
-        for (int x = 0; x < board.GetLength(0); x++)
-        {
-            for (int y = 0; y < board.GetLength(1); y++)
-            {
-                //n‚ğ0Au‚ğ1‚Æ‚µ‚Äˆµ‚¤‚½‚ßA‰Šú’l‚Í-1
-                board[x, y] = -1;
-            }
-        }
+        //boardã®åˆæœŸåŒ–
+        InitializeBoard();
     }
 
+    /// <summary>
+    /// å¸¸ã«æ›´æ–°ã™ã‚‹å‡¦ç†
+    /// </summary>
     private void Update()
     {
-        //JƒL[‚ª‰Ÿ‚³‚ê‚½‚Æ‚«‚ÉƒjƒR‚¿‚á‚ñƒ}[ƒN”»’è‚ğs‚¤
+        //Jã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸã¨ãã«ãƒ‹ã‚³ã¡ã‚ƒã‚“ãƒãƒ¼ã‚¯åˆ¤å®šã‚’è¡Œã†
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
-            //¶‚©‚çXÀ•W‚ª0`3‚Ì•”•ª‚ğŒ©‚Ä‚¢‚Á‚ÄA‚»‚ÌêŠ‚ª0(n)‚È‚ç‰E‚ğŠm”F
-            //0‚Ì‰E‚ª1(u)‚È‚ç‚³‚ç‚É‰E‚ğŠm”F‚µ‚ÄA‚»‚±‚ª0(n)‚È‚çO‚©Š‚ğDestory‚µ‚Äƒ|ƒCƒ“ƒgƒvƒ‰ƒX
+            UpdateBoardFromClones();
+
+            //å·¦ã‹ã‚‰Xåº§æ¨™ãŒ0ï½3ã®éƒ¨åˆ†ã‚’è¦‹ã¦ã„ã£ã¦ã€ãã®å ´æ‰€ãŒ0(n)ãªã‚‰å³ã‚’ç¢ºèª
+            //0ã®å³ãŒ1(u)ãªã‚‰ã•ã‚‰ã«å³ã‚’ç¢ºèªã—ã¦ã€ãã“ãŒ0(n)ãªã‚‰ä¸‰ã‹æ‰€ã‚’Destoryã—ã¦ãƒã‚¤ãƒ³ãƒˆãƒ—ãƒ©ã‚¹
             int maxWidth = 4;
 
-            //0`5‚Ü‚Å‚ÌYÀ•W‚ğŠm”F‚·‚é
+            //0ï½5ã¾ã§ã®Yåº§æ¨™ã‚’ç¢ºèªã™ã‚‹
             for (int y = 0; y < board.GetLength(1); y++)
             {
-                //0`3‚Ü‚Å‚ÌXÀ•W‚ğŠm”F‚·‚é
+                //0ï½3ã¾ã§ã®Xåº§æ¨™ã‚’ç¢ºèªã™ã‚‹
                 for (int x = 0; x < maxWidth; x++)
                 {
-                    //ˆê‚Â–Ú‚ÌÀ•W‚ğŠm”F‚µ‚Ä0(n)‚¶‚á‚È‚¢‚È‚çƒ‹[ƒv‚ği‚ß‚é
+                    //ä¸€ã¤ç›®ã®åº§æ¨™ã‚’ç¢ºèªã—ã¦0(n)ã˜ã‚ƒãªã„ãªã‚‰ãƒ«ãƒ¼ãƒ—ã‚’é€²ã‚ã‚‹
                     if (!(board[x, y] == 0))
                     {
                         continue;
                     }
 
-                    //‚»‚Ì‰E—×‚ÌÀ•W‚ğŠm”F‚µ‚Ä1(u)‚¶‚á‚È‚¢‚È‚çƒ‹[ƒv‚ği‚ß‚é
+                    //ãã®å³éš£ã®åº§æ¨™ã‚’ç¢ºèªã—ã¦1(u)ã˜ã‚ƒãªã„ãªã‚‰ãƒ«ãƒ¼ãƒ—ã‚’é€²ã‚ã‚‹
                     if (!(board[x + 1, y] == 1))
                     {
                         continue;
                     }
 
-                    //‚»‚Ì‰E—×‚ÌÀ•W‚ğŠm”F‚µ‚Ä0(n)‚¶‚á‚È‚¢‚È‚çƒ‹[ƒv‚ği‚ß‚é
+                    //ãã®å³éš£ã®åº§æ¨™ã‚’ç¢ºèªã—ã¦0(n)ã˜ã‚ƒãªã„ãªã‚‰ãƒ«ãƒ¼ãƒ—ã‚’é€²ã‚ã‚‹
                     if (!(board[x + 2, y] == 0))
                     {
                         continue;
                     }
 
-                    //‚±‚±‚Ü‚Å“’B‚µ‚½‚çƒjƒR‚¿‚á‚ñƒ}[ƒN‚ª‚Å‚«‚Ä‚¢‚é‚Ì‚ÅA‚»‚ÌO‚©Š‚ÌƒIƒuƒWƒFƒNƒg‚ğíœ
+                    //ã“ã“ã¾ã§åˆ°é”ã—ãŸã‚‰ãƒ‹ã‚³ã¡ã‚ƒã‚“ãƒãƒ¼ã‚¯ãŒã§ãã¦ã„ã‚‹ã®ã§ã€ãã®ä¸‰ã‹æ‰€ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‰Šé™¤
                     Vector2 leftEyePosition = new(x, y);
                     Vector2 mouthPosition = new(x + 1, y);
                     Vector2 rightEyePosition = new(x + 2, y);
@@ -76,51 +75,97 @@ public class BoardManager : MonoBehaviour
                     DeleteObject(mouthPosition);
                     DeleteObject(rightEyePosition);
 
-                    //‚Ü‚½Aboard‚Ì—v‘f‚à-1‚É•ÏX‚·‚é(‰Šú‰»)
+                    //ã¾ãŸã€boardã®è¦ç´ ã‚‚-1ã«å¤‰æ›´ã™ã‚‹(åˆæœŸåŒ–)
                     board[x, y] = -1;
                     board[x + 1, y] = -1;
                     board[x + 2, y] = -1;
 
-                    //ƒ|ƒCƒ“ƒg‚Ì‰ÁZ
+                    //ãƒã‚¤ãƒ³ãƒˆã®åŠ ç®—
                     points++;
 
-                    Debug.Log("ƒ|ƒCƒ“ƒg:" + points);
+                    Debug.Log("ãƒã‚¤ãƒ³ãƒˆ:" + points);
                 }
             }
         }
     }
 
     /// <summary>
-    /// w’è‚µ‚½À•W‚É“–‚½‚è”»’è‚ğ’Ç‰Á‚µAÕ“Ë‚µ‚½ƒIƒuƒWƒFƒNƒg‚ğíœ
+    /// ç›¤é¢ã®åˆæœŸåŒ–
     /// </summary>
-    /// <param name="position">w’èÀ•W</param>
-    private void DeleteObject(Vector2 position)
+    public void InitializeBoard()
     {
-        //w’èÀ•W‚É‚ ‚éƒIƒuƒWƒFƒNƒg‚ğæ“¾
-        Collider2D hit = Physics2D.OverlapBox(position, new Vector2(0.8f, 0.8f), 0f);
-
-        //Õ“Ë‚µ‚½ƒIƒuƒWƒFƒNƒg‚ğíœ
-        Destroy(hit.gameObject);
+        //äºŒé‡ãƒ«ãƒ¼ãƒ—ã§ç›¤é¢ã®åˆæœŸåŒ–
+        for (int x = 0; x < board.GetLength(0); x++)
+        {
+            for (int y = 0; y < board.GetLength(1); y++)
+            {
+                board[x, y] = -1;
+            }
+        }
     }
 
     /// <summary>
-    /// ”Õ–Ê‚ğXV‚·‚é
+    /// ç›¤é¢ä¸Šã®ã‚¯ãƒ­ãƒ¼ãƒ³ã®å ´æ‰€ã‚’æ›´æ–°ã™ã‚‹
     /// </summary>
-    /// <param name="position">”z’u‚·‚éˆÊ’u</param>
-    /// <param name="brockType">0=nA1=u</param>
+    public void UpdateBoardFromClones()
+    {
+        //ç›¤é¢ã®åˆæœŸåŒ–
+        InitializeBoard();
+
+        //Hierarchyå†…ã®(Clone)ã‚’å…¨å–å¾—ã—ã¦ãã®å€‹æ•°åˆ†å›ã™
+        foreach (ObjectMovement clone in ObjectMovement.AllClones)
+        {
+            //Cloneã®ä½ç½®ã‚’å¤‰æ›´ã™ã‚‹
+            Vector2 pos = clone.transform.position;
+            int x = Mathf.RoundToInt(pos.x);
+            int y = Mathf.RoundToInt(pos.y);
+
+            //ãƒã‚¹ã®ç¯„å›²å†…ã®å ´åˆ
+            if (x >= 0 && x < board.GetLength(0) && y >= 0 && y < board.GetLength(1))
+            {
+                //ãƒ–ãƒ­ãƒƒã‚¯ã®ç¨®é¡ã‚’å—ã‘ã¦ã€æ•°å€¤ã‚’å…¥ã‚Œã‚‹
+                int blockType = clone.CompareTag("UObject") ? 1 : 0;
+                board[x, y] = blockType;
+            }
+        }
+    }
+
+    /// <summary>
+    /// æŒ‡å®šã—ãŸåº§æ¨™ã«å½“ãŸã‚Šåˆ¤å®šã‚’è¿½åŠ ã—ã€è¡çªã—ãŸã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‰Šé™¤
+    /// </summary>
+    /// <param name="position">æŒ‡å®šåº§æ¨™</param>
+    private void DeleteObject(Vector2 position)
+    {
+        //æŒ‡å®šåº§æ¨™ã«ã‚ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å–å¾—
+        Collider2D hit = Physics2D.OverlapBox(position, new Vector2(0.8f, 0.8f), 0f);
+
+        //hitãŒnullã§ãªã„å ´åˆ
+        if (hit != null)
+        {
+            //è¡çªã—ãŸã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‰Šé™¤
+            Destroy(hit.gameObject);
+        }
+        
+    }
+
+    /// <summary>
+    /// ç›¤é¢ã‚’æ›´æ–°ã™ã‚‹
+    /// </summary>
+    /// <param name="position">é…ç½®ã™ã‚‹ä½ç½®</param>
+    /// <param name="brockType">0=nã€1=u</param>
     public void SetBoard(Vector2 position, int brockType)
     {
-        //”z’u‚Å‚«‚Ä‚¢‚ê‚Î”Õ–Ê‚É‰½‚ª’u‚©‚ê‚Ä‚¢‚é‚©‚ğ“o˜^
+        //é…ç½®ã§ãã¦ã„ã‚Œã°ç›¤é¢ã«ä½•ãŒç½®ã‹ã‚Œã¦ã„ã‚‹ã‹ã‚’ç™»éŒ²
         board[(int)position.x, (int)position.y] = brockType;
     }
 
     /// <summary>
-    /// ŠO•”‚É”Õ–Ê‚ğó‚¯“n‚·
+    /// å¤–éƒ¨ã«ç›¤é¢ã‚’å—ã‘æ¸¡ã™
     /// </summary>
-    /// <returns>Œ»İ‚Ì”Õ–Ê</returns>
+    /// <returns>ç¾åœ¨ã®ç›¤é¢</returns>
     public int[,] GetBoard()
     {
-        //•Ï‰»‚µ‚½”Õ–Ê‚ğ•Ô‚·
+        //å¤‰åŒ–ã—ãŸç›¤é¢ã‚’è¿”ã™
         return board;
     }
 }
