@@ -9,20 +9,12 @@ public class BoardManager : MonoBehaviour
     //ゲーム中に獲得したポイント
     private int points = 0;
 
-    /// <summary>
-    /// boardの初期化
-    /// </summary>
+    ///<summary>
+    ///boardの初期化
+    ///</summary>
     private void Start()
     {
-        //二重for文でboardの初期化
-        for (int x = 0; x < board.GetLength(0); x++)
-        {
-            for (int y = 0; y < board.GetLength(1); y++)
-            {
-                //nを0、uを1として扱うため、初期値は-1
-                board[x, y] = -1;
-            }
-        }
+        InitializeBoard();
     }
 
     private void Update()
@@ -30,6 +22,9 @@ public class BoardManager : MonoBehaviour
         //Jキーが押されたときにニコちゃんマーク判定を行う
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
+            //移動後のクローン位置を判定前にboard配列へ反映
+            UpdateBoardFromClones();
+
             //左からX座標が0～3の部分を見ていって、その場所が0(n)なら右を確認
             //0の右が1(u)ならさらに右を確認して、そこが0(n)なら三か所をDestoryしてポイントプラス
             int maxWidth = 4;
@@ -81,34 +76,70 @@ public class BoardManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 指定した座標に当たり判定を追加し、衝突したオブジェクトを削除
-    /// </summary>
-    /// <param name="position">指定座標</param>
+    //boardの全要素を-1に初期化するメソッド
+    public void InitializeBoard()
+    {
+        for (int x = 0; x < board.GetLength(0); x++)
+        {
+            for (int y = 0; y < board.GetLength(1); y++)
+            {
+                board[x, y] = -1;
+            }
+        }
+    }
+
+    //静的リスト(AllClones)から最新の位置情報をboard配列に同期するメソッド
+    public void UpdateBoardFromClones()
+    {
+        InitializeBoard();
+
+        foreach (ObjectMovement clone in ObjectMovement.AllClones)
+        {
+            Vector2 pos = clone.transform.position;
+            int x = Mathf.RoundToInt(pos.x);
+            int y = Mathf.RoundToInt(pos.y);
+
+            //6x6の盤面内におさまっている場合のみ登録
+            if (x >= 0 && x < board.GetLength(0) && y >= 0 && y < board.GetLength(1))
+            {
+                //NObjectは0、UObjectは1として扱う
+                int blockType = clone.CompareTag("UObject") ? 1 : 0;
+                board[x, y] = blockType;
+            }
+        }
+    }
+
+    ///<summary>
+    ///指定した座標に当たり判定を追加し、衝突したオブジェクトを削除
+    ///</summary>
+    ///<param name="position">指定座標</param>
     private void DeleteObject(Vector2 position)
     {
         //指定座標にあるオブジェクトを取得
         Collider2D hit = Physics2D.OverlapBox(position, new Vector2(0.8f, 0.8f), 0f);
 
-        //衝突したオブジェクトを削除
-        Destroy(hit.gameObject);
+        //衝突したオブジェクトが存在する場合のみ削除
+        if (hit != null)
+        {
+            Destroy(hit.gameObject);
+        }
     }
 
-    /// <summary>
-    /// 盤面を更新する
-    /// </summary>
-    /// <param name="position">配置する位置</param>
-    /// <param name="brockType">0=n、1=u</param>
+    ///<summary>
+    ///盤面を更新する
+    ///</summary>
+    ///<param name="position">配置する位置</param>
+    ///<param name="brockType">0=n、1=u</param>
     public void SetBoard(Vector2 position, int brockType)
     {
         //配置できていれば盤面に何が置かれているかを登録
         board[(int)position.x, (int)position.y] = brockType;
     }
 
-    /// <summary>
-    /// 外部に盤面を受け渡す
-    /// </summary>
-    /// <returns>現在の盤面</returns>
+    ///<summary>
+    ///外部に盤面を受け渡す
+    ///</summary>
+    ///<returns>現在の盤面</returns>
     public int[,] GetBoard()
     {
         //変化した盤面を返す

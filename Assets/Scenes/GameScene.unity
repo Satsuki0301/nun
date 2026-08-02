@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 279324014}
   - component: {fileID: 279324015}
   m_Layer: 0
-  m_Name: BlockController
+  m_Name: PlayerController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -144,12 +144,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 279324013}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 745591261}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &279324015
 MonoBehaviour:
@@ -160,9 +160,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 279324013}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1130e816bfc326941b58ca7339d1f42b, type: 3}
+  m_Script: {fileID: 11500000, guid: 1e889efd5ef6e374bbeed0840552a207, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlockController
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   stepDistance: 1
 --- !u!1 &354197859
 GameObject:
@@ -265,7 +265,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 354197859}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b2cf76d2b1a49846bf862469b3610a5, type: 3}
+  m_Script: {fileID: 11500000, guid: fe357f33a1e58e3459d8640feefcadeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardManager
 --- !u!1 &519420028
@@ -536,7 +536,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 279324014}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &745591262
@@ -674,7 +675,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb31716d58efe7c4c8efcb7855a57aa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnObjects
-  spawnInterval: 1
+  spawnInterval: 3
   nunObjects:
   - {fileID: 6970027414735166606, guid: 9a6c6095b50f40947a02653fbf5397b4, type: 3}
   - {fileID: 6546484486039843756, guid: 106402ff057954a48bfa9f20a0154706, type: 3}
@@ -959,4 +960,3 @@ SceneRoots:
   - {fileID: 605470904}
   - {fileID: 1460678203}
   - {fileID: 745591261}
-  - {fileID: 279324014}
