@@ -33,7 +33,7 @@ public class BoardManager : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        //Jキーが押されたときにニコちゃんマーク判定を行う
+        //Jキーが押されたときにnunマーク判定を行う
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
             UpdateBoardFromClones();
@@ -41,6 +41,9 @@ public class BoardManager : MonoBehaviour
             //左からX座標が0～3の部分を見ていって、その場所が0(n)なら右を確認
             //0の右が1(u)ならさらに右を確認して、そこが0(n)なら三か所をDestoryしてポイントプラス
             int maxWidth = 4;
+
+            //画面上にあるnunマークの数でコンボが発生する
+            int comboPoints = 1;
 
             //0～5までのY座標を確認する
             for (int y = 0; y < board.GetLength(1); y++)
@@ -81,9 +84,10 @@ public class BoardManager : MonoBehaviour
                     board[x + 2, y] = -1;
 
                     //ポイントの加算
-                    points++;
+                    points += comboPoints;
 
-                    Debug.Log("ポイント:" + points);
+                    //コンボポイントの増加
+                    comboPoints++;
                 }
             }
         }
@@ -115,7 +119,7 @@ public class BoardManager : MonoBehaviour
         //Hierarchy内の(Clone)を全取得してその個数分回す
         foreach (ObjectMovement clone in ObjectMovement.AllClones)
         {
-            //Cloneの位置を変更する
+            //Cloneの位置を取得する
             Vector2 pos = clone.transform.position;
             int x = Mathf.RoundToInt(pos.x);
             int y = Mathf.RoundToInt(pos.y);
