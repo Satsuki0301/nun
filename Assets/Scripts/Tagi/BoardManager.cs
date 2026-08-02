@@ -9,6 +9,15 @@ public class BoardManager : MonoBehaviour
     //ゲーム中に獲得したポイント
     private int points = 0;
 
+    //プロパティを追加しました（8/2　松村）
+    public int pointsProp
+    {
+        get
+        {
+            return points;
+        }
+    }
+
     /// <summary>
     /// boardの初期化
     /// </summary>
