@@ -320,6 +320,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PointsManager
   Tile: {fileID: 354197859}
   pointText: {fileID: 411028618}
+  canvas: {fileID: 605470900}
 --- !u!114 &411028621
 MonoBehaviour:
   m_ObjectHideFlags: 0
