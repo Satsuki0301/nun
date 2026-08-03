@@ -718,7 +718,7 @@ GameObject:
   - component: {fileID: 1270120846}
   - component: {fileID: 1270120849}
   - component: {fileID: 1270120848}
-  - component: {fileID: 1270120847}
+  - component: {fileID: 1270120850}
   m_Layer: 0
   m_Name: BGMManager
   m_TagString: Untagged
@@ -741,22 +741,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1270120847
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1270120845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 528740b334ab3cf45a76448bf2190c53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BGMController
-  IntroClip: {fileID: 8300000, guid: 75342040cc4740342a9faa687666065c, type: 3}
-  LoopClip: {fileID: 8300000, guid: 0d98ad04ea4b7b44ba8252c662426a18, type: 3}
-  IntroAudioSource: {fileID: 1270120849}
-  LoopAudioSource: {fileID: 1270120848}
 --- !u!82 &1270120848
 AudioSource:
   m_ObjectHideFlags: 0
@@ -951,6 +935,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1270120850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270120845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b9e1b784484a524d8151d9ef48bf4ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameBGMController
+  IntroClip: {fileID: 8300000, guid: 75342040cc4740342a9faa687666065c, type: 3}
+  LoopClip: {fileID: 8300000, guid: 0d98ad04ea4b7b44ba8252c662426a18, type: 3}
+  IntroAudioSource: {fileID: 1270120849}
+  LoopAudioSource: {fileID: 1270120848}
 --- !u!1 &1460678200
 GameObject:
   m_ObjectHideFlags: 0
