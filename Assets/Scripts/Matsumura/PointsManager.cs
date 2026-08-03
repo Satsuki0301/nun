@@ -16,9 +16,19 @@ public class PointsManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        score = Tile.GetComponent<BoardManager>().pointsProp.ToString();
+        /*score = Tile.GetComponent<BoardManager>().pointsProp.ToString();
         pointText.GetComponent<TextMeshProUGUI>().text = score;
         PlayerPrefs.SetString("score", score);
+        PlayerPrefs.Save();*/
+        score = Tile.GetComponent<BoardManager>().pointsProp.ToString();
+
+        //Debug.Log("score = " + score);
+
+        pointText.GetComponent<TextMeshProUGUI>().text = score;
+
+        PlayerPrefs.SetString("score", score);
         PlayerPrefs.Save();
+
+       // Debug.Log("ï€ë∂ämîFÅF" + PlayerPrefs.GetString("score", "ï€ë∂Ç≥ÇÍÇƒÇ¢Ç»Ç¢"));
     }
 }
