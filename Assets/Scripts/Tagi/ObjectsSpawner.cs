@@ -6,16 +6,16 @@ using UnityEngine;
 public class ObjectsSpawner : MonoBehaviour
 {
     // オブジェクトを呼び出す間隔
-    [SerializeField] private float SpawnInterval = 2.0f;
+    [SerializeField] private float SpawnInterval;
 
     // 最小の生成間隔
-    [SerializeField] private float MinSpawnInterval = 0.5f;
+    [SerializeField] private float MinSpawnInterval;
 
     // 指定個数生成ごとに短縮する時間
-    [SerializeField] private float SpeedUpAmount = 0.1f;
+    [SerializeField] private float SpeedUpAmount;
 
     // スピードアップに必要な生成個数
-    [SerializeField] private int SpawnsPerSpeedUp = 10;
+    [SerializeField] private int SpawnsPerSpeedUp;
 
     // 経過した時間
     private float Timer = 0f;
@@ -43,6 +43,9 @@ public class ObjectsSpawner : MonoBehaviour
         // FPSを60で固定する
         Application.targetFrameRate = 60;
 
+        //InstanceのcurrentDifficultyを利用して難易度を変更する処理
+        DifficultySet();
+
         // インスペクターで未設定の場合は自動でシーン内から取得
         if (BoardManagerScript == null)
         {
@@ -66,6 +69,48 @@ public class ObjectsSpawner : MonoBehaviour
 
             // 経過した時間を初期化
             Timer = 0f;
+        }
+    }
+
+    /// <summary>
+    /// タイトル画面で押されたボタンの難易度によって、初期値を変更する
+    /// </summary>
+    private void DifficultySet()
+    {
+        //選択された難易度
+        switch (DifficultyManager.Instance.CurrentDifficulty)
+        {
+            //Easyの場合
+            case Difficulty.Easy:
+
+                //Easy用の設定
+                SpawnInterval = 3.0f;
+                MinSpawnInterval = 0.6f;
+                SpeedUpAmount = 0.2f;
+                SpawnsPerSpeedUp = 10;
+
+                break;
+
+            //Normalの場合
+            case Difficulty.Normal:
+
+                //Normal用の設定
+                SpawnInterval = 2.0f;
+                MinSpawnInterval = 0.5f;
+                SpeedUpAmount = 0.15f;
+                SpawnsPerSpeedUp = 10;
+
+                break;
+
+            //Hardの場合
+            case Difficulty.Hard:
+
+                //Hard用の設定
+                SpawnInterval = 1.0f;
+                MinSpawnInterval = 0.3f;
+                SpeedUpAmount = 0.1f;
+                SpawnsPerSpeedUp = 10;
+                break;
         }
     }
 
