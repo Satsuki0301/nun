@@ -13,7 +13,7 @@ public class ResultManager : MonoBehaviour
          string score = PlayerPrefs.GetString("score", "データなし");
          Debug.Log("読み込んだスコア：" + score);*/
         //Debug.Log("読み込み：" + PlayerPrefs.GetString("score", "保存されていない"));
-        string score = PlayerPrefs.GetString("score", "0");
+        string score = PlayerPrefs.GetString("score", "0") + " Points";
 
         ResultText.text = score;
 
