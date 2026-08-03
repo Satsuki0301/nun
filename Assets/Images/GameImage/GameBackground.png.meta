@@ -1,22 +1,10 @@
 fileFormatVersion: 2
-guid: 002230c265e138c47ae7879d0b34b2a7
+guid: 1f9c06ab094baa745a45bd8a726e776d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7332836682799732251
-    second: UntitledArtwork20 - 5_0
-  - first:
-      213: -6912982118734369425
-    second: UntitledArtwork20 - 5_1
-  - first:
-      213: -8982689409175531039
-    second: UntitledArtwork20 - 5_2
-  - first:
-      213: -1188219961619151163
-    second: UntitledArtwork20 - 5_3
-  - first:
-      213: -8463953301813941529
-    second: UntitledArtwork20 - 5_4
+      213: -1677938122637291156
+    second: PlayingGameImage_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -151,35 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UntitledArtwork20 - 5_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 1330
-        width: 2640
-        height: 155
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5e9a4c553e78c3a90800000000000000
-      internalID: -7332836682799732251
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UntitledArtwork20 - 5_1
+      name: PlayingGameImage_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 2640
-        height: 1299
+        width: 1000
+        height: 563
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -188,74 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f6de53ab3672010a0800000000000000
-      internalID: -6912982118734369425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UntitledArtwork20 - 5_2
-      rect:
-        serializedVersion: 2
-        x: 736
-        y: 978
-        width: 332
-        height: 332
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1e1dd6e1393175380800000000000000
-      internalID: -8982689409175531039
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UntitledArtwork20 - 5_3
-      rect:
-        serializedVersion: 2
-        x: 1154
-        y: 978
-        width: 332
-        height: 332
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5c689a88d38928fe0800000000000000
-      internalID: -1188219961619151163
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UntitledArtwork20 - 5_4
-      rect:
-        serializedVersion: 2
-        x: 1561
-        y: 978
-        width: 332
-        height: 332
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7eaa2e1e05ff98a80800000000000000
-      internalID: -8463953301813941529
+      spriteID: c615e15ea24c6b8e0800000000000000
+      internalID: -1677938122637291156
       vertices: []
       indices: 
       edges: []
@@ -274,11 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      UntitledArtwork20 - 5_0: -7332836682799732251
-      UntitledArtwork20 - 5_1: -6912982118734369425
-      UntitledArtwork20 - 5_2: -8982689409175531039
-      UntitledArtwork20 - 5_3: -1188219961619151163
-      UntitledArtwork20 - 5_4: -8463953301813941529
+      PlayingGameImage_0: -1677938122637291156
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

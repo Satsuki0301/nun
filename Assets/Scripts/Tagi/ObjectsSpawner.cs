@@ -6,16 +6,16 @@ using UnityEngine;
 public class ObjectsSpawner : MonoBehaviour
 {
     // オブジェクトを呼び出す間隔
-    [SerializeField] private float SpawnInterval;
+    [SerializeField] private float SpawnInterval = 2.0f;
 
     // 最小の生成間隔
-    [SerializeField] private float MinSpawnInterval;
+    [SerializeField] private float MinSpawnInterval = 0.5f;
 
     // 指定個数生成ごとに短縮する時間
-    [SerializeField] private float SpeedUpAmount;
+    [SerializeField] private float SpeedUpAmount = 0.15f;
 
     // スピードアップに必要な生成個数
-    [SerializeField] private int SpawnsPerSpeedUp;
+    [SerializeField] private int SpawnsPerSpeedUp = 10;
 
     // 経過した時間
     private float Timer = 0f;
@@ -77,6 +77,13 @@ public class ObjectsSpawner : MonoBehaviour
     /// </summary>
     private void DifficultySet()
     {
+        //何らかの不具合で、Instanceがnullだった場合
+        if (DifficultyManager.Instance == null)
+        {
+            //初期値がNormalになっているため、そのままreturn
+            return;
+        }
+
         //選択された難易度
         switch (DifficultyManager.Instance.CurrentDifficulty)
         {
@@ -178,7 +185,7 @@ public class ObjectsSpawner : MonoBehaviour
         Vector2 randomPlace = new Vector2(-1, -1);
 
         // 最大ループ回数の指定
-        int maxLoopCount = 20;
+        int maxLoopCount = 25;
         int loopCount = 0;
 
         // do-while文で、10回連続で失敗するまで回す

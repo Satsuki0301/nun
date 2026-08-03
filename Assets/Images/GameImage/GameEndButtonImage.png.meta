@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dfbc16ba9773f1641adcc845a1707b2e
+guid: 9c71c82c3305b254fa2aa23098984340
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2156123692855721609
-    second: 1-b9b4bc8f_0
+      213: 6972975135402628428
+    second: GameEndButtonImage_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 1-b9b4bc8f_0
+      name: GameEndButtonImage_0
       rect:
         serializedVersion: 2
-        x: 255
-        y: 207
-        width: 770
-        height: 344
+        x: 0
+        y: 0
+        width: 128
+        height: 64
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 771088bcce8e312e0800000000000000
-      internalID: -2156123692855721609
+      spriteID: c451e45f0fbf4c060800000000000000
+      internalID: 6972975135402628428
       vertices: []
       indices: 
       edges: []
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      1-b9b4bc8f_0: -2156123692855721609
+      GameEndButtonImage_0: 6972975135402628428
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
