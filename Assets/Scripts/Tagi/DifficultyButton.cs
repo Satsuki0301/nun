@@ -13,8 +13,5 @@ public class DifficultyButton : MonoBehaviour
     {
         //Instanceがもつ、現在の難易度を押されたボタンの設定で更新する
         DifficultyManager.Instance.CurrentDifficulty = (Difficulty)difficulty;
-
-        Debug.Log(DifficultyManager.Instance.CurrentDifficulty);
-        Debug.Log("難易度の変更を行いました");
     }
 }
