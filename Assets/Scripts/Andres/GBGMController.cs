@@ -1,9 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// イントロ再生後にメインBGMを自動でループ再生するスクリプト
+/// ゲーム本編用BGMスクリプト（シーン読み込みごとに必ずイントロから再生する）
 /// </summary>
-public class BGMController : MonoBehaviour
+public class GameBGMController : MonoBehaviour
 {
     // イントロ用のBGM
     [SerializeField] private AudioClip IntroClip;
@@ -18,7 +18,7 @@ public class BGMController : MonoBehaviour
     [SerializeField] private AudioSource LoopAudioSource;
 
     /// <summary>
-    /// シーン読み込み時に実行
+    /// シーン読み込み時に実行（「Play」を押すたびに実行される）
     /// </summary>
     private void Start()
     {
@@ -33,7 +33,7 @@ public class BGMController : MonoBehaviour
         // AudioClipが設定されていない場合は中断
         if (IntroClip == null || LoopClip == null)
         {
-            Debug.LogWarning("BGMのAudioClipが設定されていません。インスペクターを確認してください。");
+            Debug.LogWarning("ゲームBGMのAudioClipが設定されていません。インスペクターを確認してください。");
             return;
         }
 
